@@ -1,0 +1,51 @@
+name: Build baseline 1.0.4
+
+on:
+  push:
+    paths:
+      - 'baseline/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip baseline sources
+        run: |
+          unzip -q baseline/Z30-Recipes-iOS.zip -d src
+          ls -la src/Z30-Recipes
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build app without signing
+        working-directory: src/Z30-Recipes
+        run: |
+          xcodebuild \
+            -project Z30Lab.xcodeproj \
+            -scheme Z30Lab \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned ipa
+        working-directory: src/Z30-Recipes
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          echo "app: $APP"
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          ( cd out && zip -qry ../Z30Lab-baseline-unsigned.ipa Payload )
+          ls -lh Z30Lab-baseline-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-ipa
+          path: src/Z30-Recipes/Z30Lab-baseline-unsigned.ipa
+          if-no-files-found: error
