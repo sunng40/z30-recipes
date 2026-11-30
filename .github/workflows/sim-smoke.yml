@@ -1,6 +1,8 @@
 name: Simulator smoke test
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   sim:
     runs-on: macos-latest
@@ -32,7 +34,6 @@ jobs:
           echo "APP=$APP"
           echo "----- built Info.plist -----"
           plutil -p "$APP/Info.plist" | head -40 || true
-          echo "----- force bundle id -----"
           /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier org.example.Z30Recipes" "$APP/Info.plist" \
             || /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string org.example.Z30Recipes" "$APP/Info.plist" \
             || true
@@ -47,13 +48,36 @@ jobs:
           xcrun simctl spawn "$DEV" launchctl list 2>/dev/null | grep -i z30 || echo "not running"
           echo "----- screenshot -----"
           xcrun simctl io "$DEV" screenshot shot.png || true
-          echo "----- diagnostic reports -----"
           ls -lt ~/Library/Logs/DiagnosticReports 2>/dev/null | head -10 || true
           for f in $(find ~/Library/Logs/DiagnosticReports -name "*.ips" -mmin -15 2>/dev/null); do
             echo "=== $f ==="
             head -c 8000 "$f"
           done
           cp ~/Library/Logs/DiagnosticReports/*.ips ./ 2>/dev/null || true
+      - name: Publish smoke result into repo
+        if: always()
+        run: |
+          set -x
+          ROOT="$GITHUB_WORKSPACE"
+          OUT="$ROOT/smoke-report"
+          mkdir -p "$OUT"
+          {
+            echo "# Smoke run $GITHUB_RUN_NUMBER"
+            echo
+            echo "## launch.log"
+            echo '```'
+            head -c 20000 "$ROOT/src/Z30-Recipes/launch.log" 2>/dev/null || echo "(no launch.log)"
+            echo '```'
+          } > "$OUT/report.md"
+          cp "$ROOT"/src/Z30-Recipes/*.ips "$OUT"/ 2>/dev/null || true
+          cp "$ROOT"/src/Z30-Recipes/shot.png "$OUT"/ 2>/dev/null || true
+          cd "$ROOT"
+          ls -l smoke-report
+          git config user.name "smoke-bot"
+          git config user.email "smoke-bot@users.noreply.github.com"
+          git add smoke-report
+          git commit -m "smoke: run $GITHUB_RUN_NUMBER" || true
+          git push origin HEAD:main || true
       - name: Upload smoke artifacts
         if: always()
         uses: actions/upload-artifact@v4
