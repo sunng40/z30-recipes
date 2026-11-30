@@ -1,0 +1,52 @@
+name: Simulator smoke test
+on:
+  workflow_dispatch:
+jobs:
+  sim:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip sources
+        run: unzip -q Z30-Recipes-src.zip -d src && ls src/Z30-Recipes
+      - name: Show simulators
+        run: xcrun simctl list devices available | head -60
+      - name: Build for simulator
+        working-directory: src/Z30-Recipes
+        run: |
+          set -o pipefail
+          xcodebuild -project Z30Lab.xcodeproj -scheme Z30Lab -configuration Debug \
+            -sdk iphonesimulator -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tail -40
+      - name: Boot, install, launch
+        working-directory: src/Z30-Recipes
+        run: |
+          set -x
+          DEV=$(xcrun simctl list devices available | grep -m1 -E "^    iPhone" | sed -E 's/.*\(([0-9A-Fa-f-]{36})\).*/\1/')
+          echo "DEV=$DEV"
+          xcrun simctl boot "$DEV" || true
+          xcrun simctl bootstatus "$DEV" -b || true
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "*.app" | head -1)
+          echo "APP=$APP"
+          xcrun simctl install "$DEV" "$APP"
+          xcrun simctl launch --console-pty "$DEV" org.example.Z30Recipes > launch.log 2>&1 &
+          sleep 30
+          echo "----- launch log -----"
+          cat launch.log || true
+          echo "----- process state -----"
+          xcrun simctl spawn "$DEV" launchctl list | grep -i z30 || echo "not running"
+          echo "----- diagnostic reports -----"
+          ls -lt ~/Library/Logs/DiagnosticReports | head -20 || true
+          for f in $(find ~/Library/Logs/DiagnosticReports -name "*.ips" -mmin -10); do
+            echo "=== $f ==="
+            head -c 6000 "$f"
+          done
+      - name: Upload smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-smoke
+          path: |
+            src/Z30-Recipes/launch.log
+            ~/Library/Logs/DiagnosticReports/*.ips
+          if-no-files-found: warn
