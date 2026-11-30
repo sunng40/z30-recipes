@@ -12,14 +12,15 @@ jobs:
         run: unzip -q Z30-Recipes-src.zip -d src && ls src/Z30-Recipes
       - name: Show simulators
         run: xcrun simctl list devices available | head -60
-      - name: Build for simulator
+      - name: Build for simulator (ad-hoc signed)
         working-directory: src/Z30-Recipes
         run: |
           set -o pipefail
           xcodebuild -project Z30Lab.xcodeproj -scheme Z30Lab -configuration Debug \
             -sdk iphonesimulator -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            -destination 'generic/platform=iOS Simulator' \
             build 2>&1 | tail -40
+          codesign -dv --verbose=2 build/Build/Products/Debug-iphonesimulator/Z30Lab.app || true
       - name: Boot, install, launch
         continue-on-error: true
         working-directory: src/Z30-Recipes
@@ -32,12 +33,8 @@ jobs:
           xcrun simctl bootstatus "$DEV" -b || true
           APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "*.app" | head -1)
           echo "APP=$APP"
-          echo "----- built Info.plist -----"
           plutil -p "$APP/Info.plist" | head -40 || true
-          /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier org.example.Z30Recipes" "$APP/Info.plist" \
-            || /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string org.example.Z30Recipes" "$APP/Info.plist" \
-            || true
-          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist" || true
+          codesign -dv --verbose=4 "$APP" || true
           xcrun simctl install "$DEV" "$APP" || true
           echo "----- launch -----"
           ( xcrun simctl launch --console-pty "$DEV" org.example.Z30Recipes > launch.log 2>&1 & )
@@ -46,6 +43,9 @@ jobs:
           cat launch.log || true
           echo "----- process state -----"
           xcrun simctl spawn "$DEV" launchctl list 2>/dev/null | grep -i z30 || echo "not running"
+          echo "----- unified log (Z30Lab) -----"
+          xcrun simctl spawn "$DEV" log show --last 4m --style compact \
+            --predicate '(process == "Z30Lab") OR (eventMessage CONTAINS "Z30Lab")' 2>/dev/null | head -c 12000 || true
           echo "----- screenshot -----"
           xcrun simctl io "$DEV" screenshot shot.png || true
           ls -lt ~/Library/Logs/DiagnosticReports 2>/dev/null | head -10 || true
@@ -63,6 +63,11 @@ jobs:
           mkdir -p "$OUT"
           {
             echo "# Smoke run $GITHUB_RUN_NUMBER"
+            echo
+            echo "## smoke.log (head)"
+            echo '```'
+            head -c 16000 "$ROOT/src/Z30-Recipes/smoke.log" 2>/dev/null || echo "(no smoke.log)"
+            echo '```'
             echo
             echo "## launch.log"
             echo '```'
