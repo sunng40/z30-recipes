@@ -15,21 +15,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip sources
-        run: |
-          unzip -q Z30-Recipes-src.zip -d src
-          ls -la src/Z30-Recipes
-
       # 28 MB 的 ONNX 权重超过了网页上传的单文件上限，仓库里按 3 段存放，这里拼回并校验 SHA-256。
-      - name: Assemble ONNX model from split parts
+      - name: Prepare sources and model
         run: |
-          set -e
-          cat migan_pipeline_v2.onnx.part0 \
-              migan_pipeline_v2.onnx.part1 \
-              migan_pipeline_v2.onnx.part2 > src/Z30-Recipes/migan_pipeline_v2.onnx
-          echo "6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b  src/Z30-Recipes/migan_pipeline_v2.onnx" > /tmp/migan.sha256
-          shasum -a 256 -c /tmp/migan.sha256
-          ls -l src/Z30-Recipes/migan_pipeline_v2.onnx
+          set -eo pipefail
+          {
+            unzip -q Z30-Recipes-src.zip -d src
+            ls -la src/Z30-Recipes
+            cat migan_pipeline_v2.onnx.part0 \
+                migan_pipeline_v2.onnx.part1 \
+                migan_pipeline_v2.onnx.part2 > src/Z30-Recipes/migan_pipeline_v2.onnx
+            ls -l src/Z30-Recipes/migan_pipeline_v2.onnx
+            echo "6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b  src/Z30-Recipes/migan_pipeline_v2.onnx" > /tmp/migan.sha256
+            shasum -a 256 -c /tmp/migan.sha256
+          } 2>&1 | tee setup.log
 
       # ONNX Runtime 走 CocoaPods 分发；pod install 会生成 Z30Lab.xcworkspace 并接管构建配置。
       - name: Install CocoaPods dependencies
@@ -62,9 +61,10 @@ jobs:
         if: failure()
         run: |
           mkdir -p dist
-          { cat src/Z30-Recipes/pod.log 2>/dev/null || true
+          { cat src/Z30-Recipes/setup.log 2>/dev/null || true
+            cat src/Z30-Recipes/pod.log 2>/dev/null || true
             cat src/Z30-Recipes/build.log 2>/dev/null || true
-          } | grep -nE "error|Error|rror|damaged|BUILD FAILED|The following build commands failed|Undefined symbol|not found|onnxruntime|CocoaPods" | head -n 80 > dist/build-error.txt || true
+          } | head -n 120 > dist/build-error.txt || true
           sed -n '1,120p' dist/build-error.txt || true
           git config user.name "z30lab-bot"
           git config user.email "bot@users.noreply.github.com"
