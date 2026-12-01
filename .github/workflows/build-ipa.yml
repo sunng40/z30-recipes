@@ -26,6 +26,7 @@ jobs:
       - name: Build app without signing
         working-directory: src/Z30-Recipes
         run: |
+          set -o pipefail
           xcodebuild \
             -project Z30Lab.xcodeproj \
             -scheme Z30Lab \
@@ -35,7 +36,19 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build
+            build 2>&1 | tee build.log
+
+      # 失败时把编译错误行提交进仓库，方便在没有 runner 登录态的环境里看日志。
+      - name: Publish failure log
+        if: failure()
+        run: |
+          mkdir -p dist
+          grep -nE "error:|damaged|BUILD FAILED|The following build commands failed" src/Z30-Recipes/build.log | head -n 60 > dist/build-error.txt || true
+          git config user.name "z30lab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f dist/build-error.txt
+          git commit -m "release: build error log" || echo "nothing to publish"
+          git push || echo "push failed"
 
       - name: Package unsigned ipa
         working-directory: src/Z30-Recipes
