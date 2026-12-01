@@ -1,30 +1,35 @@
 total 64
-drwxr-xr-x  14 runner  staff   448 Dec  1 05:01 .
-drwxr-xr-x   3 runner  staff    96 Dec  1 05:01 ..
+drwxr-xr-x  14 runner  staff   448 Dec  1 05:06 .
+drwxr-xr-x   3 runner  staff    96 Dec  1 05:06 ..
 -rw-rw-rw-   1 runner  staff   239 Oct 21 19:29 .gitignore
 -rw-rw-rw-   1 runner  staff   794 Oct 21 19:29 CHANGELOG.md
-drwxr-xr-x   4 runner  staff   128 Dec  1 05:01 docs
+drwxr-xr-x   4 runner  staff   128 Dec  1 05:06 docs
 -rw-rw-rw-   1 runner  staff  1081 Oct 21 19:29 LICENSE
 -rw-rw-rw-   1 runner  staff   767 Oct 21 19:29 Package.swift
--rw-rw-rw-   1 runner  staff   378 Dec  1  2026 Podfile
+-rw-rw-rw-   1 runner  staff   380 Dec  1  2026 Podfile
 -rw-rw-rw-   1 runner  staff  5482 Dec  1  2026 README.md
-drwxr-xr-x   4 runner  staff   128 Dec  1 05:01 Sources
-drwxr-xr-x   3 runner  staff    96 Dec  1 05:01 Tests
+drwxr-xr-x   4 runner  staff   128 Dec  1 05:06 Sources
+drwxr-xr-x   3 runner  staff    96 Dec  1 05:06 Tests
 -rw-rw-rw-   1 runner  staff  1666 Oct 21 19:29 THIRD_PARTY_NOTICES.md
-drwxr-xr-x  10 runner  staff   320 Dec  1 05:01 tools
-drwxr-xr-x   4 runner  staff   128 Dec  1 05:01 Z30Lab.xcodeproj
--rw-r--r--  1 runner  staff  28079181 Dec  1 05:01 src/Z30-Recipes/migan_pipeline_v2.onnx
+drwxr-xr-x  10 runner  staff   320 Dec  1 05:06 tools
+drwxr-xr-x   4 runner  staff   128 Dec  1 05:06 Z30Lab.xcodeproj
+-rw-r--r--  1 runner  staff  28079181 Dec  1 05:06 src/Z30-Recipes/migan_pipeline_v2.onnx
 src/Z30-Recipes/migan_pipeline_v2.onnx: OK
 1.17.0
 Analyzing dependencies
 Adding spec repo `trunk` with CDN `https://cdn.cocoapods.org/`
-[!] CocoaPods could not find compatible versions for pod "onnxruntime-objc/CoreML":
-  In Podfile:
-    onnxruntime-objc/CoreML
+Downloading dependencies
+Installing onnxruntime-c (1.30.0)
 
-None of your spec sources contain a spec satisfying the dependency: `onnxruntime-objc/CoreML`.
+[!] Error installing onnxruntime-c
+[!] /usr/bin/curl -f -L -o /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/d20261201-1982-qcp9wd/file.zip https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.30.0.zip --create-dirs --netrc-optional --retry 2 -A 'CocoaPods/1.17.0 cocoapods-downloader/2.1'
 
-You have either:
- * out-of-date source repos which you can update with `pod repo update` or with `pod install --repo-update`.
- * mistyped the name or version.
- * not added the source repo that hosts the Podspec to your Podfile.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (60) SSL: no alternative certificate subject name matches target host name 'download.onnxruntime.ai'
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
