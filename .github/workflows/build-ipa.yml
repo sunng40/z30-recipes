@@ -30,13 +30,27 @@ jobs:
             shasum -a 256 -c /tmp/migan.sha256
           } 2>&1 | tee setup.log
 
-      # ONNX Runtime 走 CocoaPods 分发；pod install 会生成 Z30Lab.xcworkspace 并接管构建配置。
-      - name: Install CocoaPods dependencies
-        working-directory: src/Z30-Recipes
+      # ORT 官方 CocoaPods 源（download.onnxruntime.ai）证书失效、包已 404，
+      # 改用 csukuangfj/onnxruntime-libs 在 GitHub releases 上提供的 iOS 静态 xcframework。
+      - name: Fetch ONNX Runtime iOS framework
         run: |
-          set -o pipefail
-          (pod --version || sudo gem install cocoapods --no-document) 2>&1 | tee pod.log
-          pod install 2>&1 | tee -a pod.log
+          set -eo pipefail
+          {
+            mkdir -p src/Z30-Recipes/Frameworks
+            curl -fL --retry 3 -o /tmp/ortc.zip \
+              https://github.com/csukuangfj/onnxruntime-libs/releases/download/v1.28.2/onnxruntime-ios-static-xcframework-1.28.2.xcframework.zip
+            ls -l /tmp/ortc.zip
+            rm -rf /tmp/ortc && mkdir -p /tmp/ortc
+            unzip -q -o /tmp/ortc.zip -d /tmp/ortc
+            echo "=== top level ==="
+            ls -la /tmp/ortc
+            echo "=== dirs ==="
+            find /tmp/ortc -maxdepth 4 -type d | head -40
+            echo "=== headers ==="
+            find /tmp/ortc -name "*.h" | head -30
+            echo "=== dylibs/static libs ==="
+            find /tmp/ortc -name "*.a" -o -name "*.dylib" | head -20
+          } 2>&1 | tee -a setup.log
 
       - name: Show Xcode version
         run: xcodebuild -version
@@ -46,7 +60,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild \
-            -workspace Z30Lab.xcworkspace \
+            -project Z30Lab.xcodeproj \
             -scheme Z30Lab \
             -configuration Release \
             -sdk iphoneos \
@@ -62,7 +76,6 @@ jobs:
         run: |
           mkdir -p dist
           { cat setup.log 2>/dev/null || true
-            cat src/Z30-Recipes/pod.log 2>/dev/null || true
             cat src/Z30-Recipes/build.log 2>/dev/null || true
           } | head -n 120 > dist/build-error.txt || true
           sed -n '1,120p' dist/build-error.txt || true
