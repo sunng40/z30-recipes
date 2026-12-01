@@ -20,6 +20,25 @@ jobs:
           unzip -q Z30-Recipes-src.zip -d src
           ls -la src/Z30-Recipes
 
+      # 28 MB 的 ONNX 权重超过了网页上传的单文件上限，仓库里按 3 段存放，这里拼回并校验 SHA-256。
+      - name: Assemble ONNX model from split parts
+        run: |
+          set -e
+          cat migan_pipeline_v2.onnx.part0 \
+              migan_pipeline_v2.onnx.part1 \
+              migan_pipeline_v2.onnx.part2 > src/Z30-Recipes/migan_pipeline_v2.onnx
+          echo "6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b  src/Z30-Recipes/migan_pipeline_v2.onnx" > /tmp/migan.sha256
+          shasum -a 256 -c /tmp/migan.sha256
+          ls -l src/Z30-Recipes/migan_pipeline_v2.onnx
+
+      # ONNX Runtime 走 CocoaPods 分发；pod install 会生成 Z30Lab.xcworkspace 并接管构建配置。
+      - name: Install CocoaPods dependencies
+        working-directory: src/Z30-Recipes
+        run: |
+          set -o pipefail
+          (pod --version || sudo gem install cocoapods --no-document) 2>&1 | tee pod.log
+          pod install 2>&1 | tee -a pod.log
+
       - name: Show Xcode version
         run: xcodebuild -version
 
@@ -28,7 +47,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild \
-            -project Z30Lab.xcodeproj \
+            -workspace Z30Lab.xcworkspace \
             -scheme Z30Lab \
             -configuration Release \
             -sdk iphoneos \
@@ -38,12 +57,15 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee build.log
 
-      # 失败时把编译错误行提交进仓库，方便在没有 runner 登录态的环境里看日志。
+      # 失败时把编译/安装错误行提交进仓库，方便在没有 runner 登录态的环境里看日志。
       - name: Publish failure log
         if: failure()
         run: |
           mkdir -p dist
-          grep -nE "error:|damaged|BUILD FAILED|The following build commands failed" src/Z30-Recipes/build.log | head -n 60 > dist/build-error.txt || true
+          { cat src/Z30-Recipes/pod.log 2>/dev/null || true
+            cat src/Z30-Recipes/build.log 2>/dev/null || true
+          } | grep -nE "error|Error|rror|damaged|BUILD FAILED|The following build commands failed|Undefined symbol|not found|onnxruntime|CocoaPods" | head -n 80 > dist/build-error.txt || true
+          sed -n '1,120p' dist/build-error.txt || true
           git config user.name "z30lab-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -f dist/build-error.txt
@@ -55,10 +77,12 @@ jobs:
         run: |
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
           echo "app: $APP"
+          cp migan_pipeline_v2.onnx "$APP/migan_pipeline_v2.onnx"
           mkdir -p out/Payload
           cp -R "$APP" out/Payload/
           ( cd out && zip -qry ../Z30Lab-unsigned.ipa Payload )
           ls -lh Z30Lab-unsigned.ipa
+          unzip -l Z30Lab-unsigned.ipa | grep -E "migan_pipeline_v2|onnxruntime" | head -n 6 || true
 
       - uses: actions/upload-artifact@v4
         with:
