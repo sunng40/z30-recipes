@@ -36,20 +36,18 @@ jobs:
         run: |
           set -eo pipefail
           {
-            mkdir -p src/Z30-Recipes/Frameworks
+            SRC=src/Z30-Recipes
+            mkdir -p "$SRC/Frameworks"
             curl -fL --retry 3 -o /tmp/ortc.zip \
               https://github.com/csukuangfj/onnxruntime-libs/releases/download/v1.28.2/onnxruntime-ios-static-xcframework-1.28.2.xcframework.zip
             ls -l /tmp/ortc.zip
             rm -rf /tmp/ortc && mkdir -p /tmp/ortc
             unzip -q -o /tmp/ortc.zip -d /tmp/ortc
-            echo "=== top level ==="
-            ls -la /tmp/ortc
-            echo "=== dirs ==="
-            find /tmp/ortc -maxdepth 4 -type d | head -40
-            echo "=== headers ==="
-            find /tmp/ortc -name "*.h" | head -30
-            echo "=== dylibs/static libs ==="
-            find /tmp/ortc -name "*.a" -o -name "*.dylib" | head -20
+            find /tmp/ortc -maxdepth 2 -mindepth 1 -name "*.xcframework" -exec cp -R {} "$SRC/Frameworks/" \;
+            echo "=== Frameworks ==="
+            ls -la "$SRC/Frameworks"
+            find "$SRC/Frameworks" -maxdepth 4 -type d | head -20
+            ls -la "$SRC/Frameworks"/*.xcframework/ios-arm64/*.framework | head -20
           } 2>&1 | tee -a setup.log
 
       - name: Show Xcode version
@@ -75,10 +73,16 @@ jobs:
         if: failure()
         run: |
           mkdir -p dist
-          { cat setup.log 2>/dev/null || true
-            cat src/Z30-Recipes/build.log 2>/dev/null || true
-          } | head -n 120 > dist/build-error.txt || true
-          sed -n '1,120p' dist/build-error.txt || true
+          {
+            echo "=== setup (head 30) ==="
+            head -n 30 setup.log 2>/dev/null || true
+            echo "=== build errors ==="
+            grep -nE "error:|fatal error:|BUILD FAILED|Undefined symbol|framework not found|clang: error|Command .* failed" \
+              src/Z30-Recipes/build.log 2>/dev/null | head -n 80 || true
+            echo "=== build tail 80 ==="
+            tail -n 80 src/Z30-Recipes/build.log 2>/dev/null || true
+          } > dist/build-error.txt || true
+          sed -n '1,150p' dist/build-error.txt || true
           git config user.name "z30lab-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -f dist/build-error.txt
