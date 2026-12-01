@@ -1,8 +1,0 @@
-466:/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/PTPIPProbe.swift:1048:33: error: cannot convert value of type 'Int' to expected element type 'UInt32'
-473:/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/PTPIPProbe.swift:1048:33: error: cannot convert value of type 'Int' to expected element type 'UInt32'
-480:/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/PTPIPProbe.swift:1048:33: error: cannot convert value of type 'Int' to expected element type 'UInt32'
-487:/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/PTPIPProbe.swift:1048:33: error: cannot convert value of type 'Int' to expected element type 'UInt32'
-494:/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/PTPIPProbe.swift:1048:33: error: cannot convert value of type 'Int' to expected element type 'UInt32'
-507:/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/PTPIPProbe.swift:1048:33: error: cannot convert value of type 'Int' to expected element type 'UInt32'
-544:** BUILD FAILED **
-547:The following build commands failed:
