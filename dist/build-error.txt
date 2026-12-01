@@ -1,120 +1,115 @@
+=== setup (head 30) ===
 total 64
-drwxr-xr-x  14 runner  staff   448 Dec  1 05:28 .
-drwxr-xr-x   3 runner  staff    96 Dec  1 05:28 ..
+drwxr-xr-x  14 runner  staff   448 Dec  1 05:31 .
+drwxr-xr-x   3 runner  staff    96 Dec  1 05:31 ..
 -rw-rw-rw-   1 runner  staff   239 Oct 21 19:29 .gitignore
 -rw-rw-rw-   1 runner  staff   794 Oct 21 19:29 CHANGELOG.md
-drwxr-xr-x   4 runner  staff   128 Dec  1 05:28 docs
+drwxr-xr-x   4 runner  staff   128 Dec  1 05:31 docs
 -rw-rw-rw-   1 runner  staff  1081 Oct 21 19:29 LICENSE
 -rw-rw-rw-   1 runner  staff   767 Oct 21 19:29 Package.swift
 -rw-rw-rw-   1 runner  staff   380 Dec  1  2026 Podfile
 -rw-rw-rw-   1 runner  staff  5482 Dec  1  2026 README.md
-drwxr-xr-x   4 runner  staff   128 Dec  1 05:28 Sources
-drwxr-xr-x   3 runner  staff    96 Dec  1 05:28 Tests
+drwxr-xr-x   4 runner  staff   128 Dec  1 05:31 Sources
+drwxr-xr-x   3 runner  staff    96 Dec  1 05:31 Tests
 -rw-rw-rw-   1 runner  staff  1666 Oct 21 19:29 THIRD_PARTY_NOTICES.md
-drwxr-xr-x  10 runner  staff   320 Dec  1 05:28 tools
-drwxr-xr-x   4 runner  staff   128 Dec  1 05:28 Z30Lab.xcodeproj
--rw-r--r--  1 runner  staff  28079181 Dec  1 05:28 src/Z30-Recipes/migan_pipeline_v2.onnx
+drwxr-xr-x  10 runner  staff   320 Dec  1 05:31 tools
+drwxr-xr-x   4 runner  staff   128 Dec  1 05:31 Z30Lab.xcodeproj
+-rw-r--r--  1 runner  staff  28079181 Dec  1 05:31 src/Z30-Recipes/migan_pipeline_v2.onnx
 src/Z30-Recipes/migan_pipeline_v2.onnx: OK
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 32.2M  100 32.2M    0     0  61.1M      0 --:--:-- --:--:-- --:--:-- 61.1M
--rw-r--r--  1 runner  wheel  33821118 Dec  1 05:29 /tmp/ortc.zip
-=== top level ===
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 61 32.2M   61 19.6M    0     0  20.4M      0  0:00:01 --:--:--  0:00:01 20.4M100 32.2M  100 32.2M    0     0  31.0M      0  0:00:01  0:00:01 --:--:--  167M
+-rw-r--r--  1 runner  wheel  33821118 Dec  1 05:31 /tmp/ortc.zip
+=== Frameworks ===
 total 0
-drwxr-xr-x  3 runner  wheel   96 Dec  1 05:29 .
-drwxrwxrwt  5 root    wheel  160 Dec  1 05:29 ..
-drwxr-xr-x  5 runner  wheel  160 Sep 17 15:07 onnxruntime.xcframework
-=== dirs ===
-/tmp/ortc
-/tmp/ortc/onnxruntime.xcframework
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Modules
-/tmp/ortc/onnxruntime.xcframework/ios-arm64
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Modules
-=== headers ===
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_experimental_c_api.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_experimental_cxx_api.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_env_config_keys.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_session_options_config_keys.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/coreml_provider_factory.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/cpu_provider_factory.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_lite_custom_op.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_error_code.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_run_options_config_keys.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_float16.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_ep_device_ep_metadata_keys.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_cxx_inline.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_cxx_api.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_ep_c_api.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/Headers/onnxruntime_c_api.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_experimental_c_api.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_experimental_cxx_api.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_env_config_keys.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_session_options_config_keys.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/coreml_provider_factory.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/cpu_provider_factory.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_lite_custom_op.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_error_code.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_run_options_config_keys.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_float16.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_ep_device_ep_metadata_keys.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_cxx_inline.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_cxx_api.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_ep_c_api.h
-/tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers/onnxruntime_c_api.h
-=== dylibs/static libs ===
-Command line invocation:
-    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Z30Lab.xcodeproj -scheme Z30Lab -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+drwxr-xr-x   3 runner  staff   96 Dec  1 05:31 .
+drwxr-xr-x  16 runner  staff  512 Dec  1 05:31 ..
+drwxr-xr-x   5 runner  staff  160 Dec  1 05:31 onnxruntime.xcframework
+src/Z30-Recipes/Frameworks
+src/Z30-Recipes/Frameworks/onnxruntime.xcframework
+src/Z30-Recipes/Frameworks/onnxruntime.xcframework/ios-arm64_x86_64-simulator
+=== build errors ===
+451:/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/App/OrtBridge.mm:2:10: fatal error: 'onnxruntime/onnxruntime_cxx_api.h' file not found
+457:** BUILD FAILED **
+=== build tail 80 ===
 
-Build settings from command line:
-    CODE_SIGN_IDENTITY = 
-    CODE_SIGNING_ALLOWED = NO
-    CODE_SIGNING_REQUIRED = NO
-    SDKROOT = iphoneos26.5
+SwiftCompile normal arm64 /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/PreviewRenderer.swift (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    
 
---- xcodebuild: WARNING: Using the first of multiple matching destinations:
-{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
-{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:81b522143e2f0b06bce89356403fcf77d12a1e2b, name:My Mac }
-{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
-note: Using codesigning identity override: 
-ComputePackagePrebuildTargetDependencyGraph
+SwiftCompile normal arm64 /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/App/BuiltinLibraryView.swift (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    
 
-Prepare packages
+SwiftDriverJobDiscovery normal arm64 Emitting module for Z30Lab (in target 'Z30Lab' from project 'Z30Lab')
 
-CreateBuildRequest
+SwiftDriver\ Compilation\ Requirements Z30Lab normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Z30Lab -O @/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos -F /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos -F /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Z30Lab-generated-files.hmap -Xcc -I/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Z30Lab-own-target-headers.hmap -Xcc -I/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Z30Lab-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Z30Lab-project-headers.hmap -Xcc -I/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab-Swift.h -import-objc-header /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/App/Z30Lab-Bridging-Header.h -working-directory /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes -experimental-emit-module-separately -disable-cmo
 
-SendProjectDescription
+SwiftDriverJobDiscovery normal arm64 Compiling FitPhotoLoader.swift, PhotoFitView.swift, PhotoSync.swift, PresetTuneView.swift, GeneratedAssetSymbols.swift (in target 'Z30Lab' from project 'Z30Lab')
 
-CreateBuildOperation
+SwiftCompile normal arm64 Compiling\ FitCanonicalPool.swift,\ FitColorimetry.swift,\ FitToneCurve.swift,\ FitPayload.swift,\ FitPhoto.swift /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitCanonicalPool.swift /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitColorimetry.swift /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitToneCurve.swift /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitPayload.swift /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitPhoto.swift (in target 'Z30Lab' from project 'Z30Lab')
 
-ComputeTargetDependencyGraph
-note: Building targets in dependency order
-note: Target dependency graph (1 target)
-    Target 'Z30Lab' in project 'Z30Lab' (no dependencies)
+SwiftCompile normal arm64 /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitCanonicalPool.swift (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    
 
-GatherProvisioningInputs
+SwiftCompile normal arm64 /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitColorimetry.swift (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    
 
-CreateBuildDescription
+SwiftCompile normal arm64 /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitToneCurve.swift (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    
 
-ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+SwiftCompile normal arm64 /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitPayload.swift (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    
 
-ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x objective-c++ -c /dev/null
+SwiftCompile normal arm64 /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/Core/Fit/FitPhoto.swift (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    
 
-ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+SwiftMergeGeneratedHeaders /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/DerivedSources/Z30Lab-Swift.h /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab-Swift.h (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab-Swift.h -o /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/DerivedSources/Z30Lab-Swift.h
 
-ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/App/Assets.xcassets
+SwiftDriverJobDiscovery normal arm64 Compiling FitCanonicalPool.swift, FitColorimetry.swift, FitToneCurve.swift, FitPayload.swift, FitPhoto.swift (in target 'Z30Lab' from project 'Z30Lab')
 
-ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+Copy /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos/Z30Lab.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.swiftmodule (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.swiftmodule /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos/Z30Lab.swiftmodule/arm64-apple-ios.swiftmodule
 
-ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+Copy /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos/Z30Lab.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.swiftdoc (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.swiftdoc /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos/Z30Lab.swiftmodule/arm64-apple-ios.swiftdoc
 
-ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+Copy /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos/Z30Lab.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.abi.json (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.abi.json /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos/Z30Lab.swiftmodule/arm64-apple-ios.abi.json
 
-Build description signature: 55c9590ce03cb563580540ba8e18aa6a
-Build description path: /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/XCBuildData/55c9590ce03cb563580540ba8e18aa6a.xcbuilddata
-CreateBuildDirectory /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products
+Copy /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos/Z30Lab.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.swiftsourceinfo (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/Z30Lab.swiftsourceinfo /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Products/Release-iphoneos/Z30Lab.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+CompileC /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/OrtBridge.o /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/App/OrtBridge.mm normal arm64 objective-c++ com.apple.compilers.llvm.clang.1_0.compiler (in target 'Z30Lab' from project 'Z30Lab')
+    cd /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes
+    
+    Using response file: /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/af3fcb34312c57c0f52879cdce924b91-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c++ -ivfsstatcache /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Wno-return-type -Wno-implicit-atomic-properties -Wno-objc-interface-ivars -Wno-arc-repeated-use-of-weak -Wno-non-virtual-dtor -Wno-overloaded-virtual -Wno-exit-time-destructors -Wno-missing-braces -Wparentheses -Wswitch -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-empty-body -Wno-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wno-constant-conversion -Wno-int-conversion -Wno-bool-conversion -Wno-enum-conversion -Wno-float-conversion -Wno-non-literal-null-conversion -Wno-objc-literal-conversion -Wshorten-64-to-32 -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wno-undeclared-selector -Wno-deprecated-implementations -Wno-c++11-extensions -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Winvalid-offsetof -Wno-sign-conversion -Wno-infinite-recursion -Wno-move -Wno-comma -Wno-block-capture-autoreleasing -Wno-strict-prototypes -Wno-range-loop-analysis -Wno-semicolon-before-method-body @/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/af3fcb34312c57c0f52879cdce924b91-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/OrtBridge.d --serialize-diagnostics /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/OrtBridge.dia -c /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/App/OrtBridge.mm -o /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/OrtBridge.o
+/Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/App/OrtBridge.mm:2:10: fatal error: 'onnxruntime/onnxruntime_cxx_api.h' file not found
+    2 | #include <onnxruntime/onnxruntime_cxx_api.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+
+warning: Run script build phase 'Ort probe' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'Z30Lab' from project 'Z30Lab')
+** BUILD FAILED **
+
+
+The following build commands failed:
+	CompileC /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/build/Build/Intermediates.noindex/Z30Lab.build/Release-iphoneos/Z30Lab.build/Objects-normal/arm64/OrtBridge.o /Users/runner/work/z30-recipes/z30-recipes/src/Z30-Recipes/Sources/App/OrtBridge.mm normal arm64 objective-c++ com.apple.compilers.llvm.clang.1_0.compiler (in target 'Z30Lab' from project 'Z30Lab')
+	Building project Z30Lab with scheme Z30Lab and configuration Release
+(2 failures)
