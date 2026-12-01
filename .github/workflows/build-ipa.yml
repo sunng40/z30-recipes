@@ -44,10 +44,14 @@ jobs:
             rm -rf /tmp/ortc && mkdir -p /tmp/ortc
             unzip -q -o /tmp/ortc.zip -d /tmp/ortc
             find /tmp/ortc -maxdepth 2 -mindepth 1 -name "*.xcframework" -exec cp -R {} "$SRC/Frameworks/" \;
+            # clang 只认 -F 下的 .framework，不认 xcframework 里的切片；
+            # 把 device 切片摊平成 Frameworks/onnxruntime.framework，-framework onnxruntime 才能生效。
+            cp -R "$SRC/Frameworks/onnxruntime.xcframework/ios-arm64/onnxruntime.framework" "$SRC/Frameworks/" 2>/dev/null || \
+              cp -R /tmp/ortc/onnxruntime.xcframework/ios-arm64/onnxruntime.framework "$SRC/Frameworks/"
             echo "=== Frameworks ==="
             ls -la "$SRC/Frameworks"
-            find "$SRC/Frameworks" -maxdepth 4 -type d | head -20
-            ls -la "$SRC/Frameworks"/*.xcframework/ios-arm64/*.framework | head -20
+            ls -la "$SRC/Frameworks/onnxruntime.framework" | head -20
+            ls -la "$SRC/Frameworks/onnxruntime.framework/Headers" | head -10
           } 2>&1 | tee -a setup.log
 
       - name: Show Xcode version
