@@ -61,7 +61,7 @@ jobs:
         if: failure()
         run: |
           mkdir -p dist
-          { cat src/Z30-Recipes/setup.log 2>/dev/null || true
+          { cat setup.log 2>/dev/null || true
             cat src/Z30-Recipes/pod.log 2>/dev/null || true
             cat src/Z30-Recipes/build.log 2>/dev/null || true
           } | head -n 120 > dist/build-error.txt || true
